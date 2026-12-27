@@ -1,0 +1,15 @@
+#!/usr/bin/with-contenv bashio
+set -e
+
+bashio::net.wait_for 8096 localhost 900
+
+location="$(cat /var/run/s6/container_environment/LOCATION 2>/dev/null || true)"
+if [ -f /etc/nginx/servers/ssl.conf ] &&
+    [ "$(xmlstarlet sel -t -v /NetworkConfiguration/EnableHttps "${location}/network.xml" 2>/dev/null)" = "true" ]; then
+    rm -f /etc/nginx/servers/ssl.conf
+    bashio::log.error "HTTPS is enabled inside Jellyfin and uses port 8920. Disable it there to use the app's ssl option"
+fi
+
+bashio::log.info "Starting NGinx..."
+
+exec nginx

@@ -1,0 +1,27 @@
+configuration:
+  data_location:
+    name: Data location
+    description: Path where Jellyfin will store its config, database and library data
+  TZ:
+    name: Timezone
+    description: Timezone used by Jellyfin (e.g. Europe/Paris)
+  ssl:
+    name: Enable SSL
+    description: Enable HTTPS on the Jellyfin web interface using certfile/keyfile from /ssl
+  certfile:
+    name: Certificate file
+    description: Filename of the certificate inside /ssl (used when SSL is enabled)
+  keyfile:
+    name: Key file
+    description: Filename of the private key inside /ssl (used when SSL is enabled)
+  log_level:
+    name: Log level
+    description: "warning: only problems and failed requests. error: only errors."
+  DOCKER_MODS:
+    name: Docker mod
+    description: One optional linuxserver.io mod for Jellyfin.
+network:
+  1900/udp: DLNA (needs the DLNA plugin)
+  7359/udp: Client discovery
+  8096/tcp: Web interface (HTTP)
+  8920/tcp: Web interface (HTTPS, when enabled)
